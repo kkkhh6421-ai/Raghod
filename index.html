@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إلى أميري حسوني 👑</title>
+    <style>
+        :root { --p: #ff4fa7; --s: #ffb6c1; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            height: 100vh; display: flex; justify-content: center; align-items: center; 
+            background: #fff5f8; overflow: hidden; touch-action: none;
+            position: fixed; width: 100%;
+        }
+        .container { width: 100%; max-width: 400px; display: flex; flex-direction: column; align-items: center; padding: 20px; z-index: 10; position: relative; }
+        .text-box { 
+            background: white; color: var(--p); padding: 20px; border-radius: 25px; 
+            text-align: center; border: 2px solid var(--s); font-weight: bold; 
+            width: 100%; min-height: 90px; display: flex; align-items: center; justify-content: center; 
+            margin-bottom: 25px; box-shadow: 0 10px 25px rgba(255, 79, 167, 0.1); font-size: 1.1rem; 
+        }
+        .emoji-main { font-size: 80px; margin-bottom: 20px; transition: 0.4s; cursor: pointer; user-select: none; }
+        .btn-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; width: 100%; }
+        button { 
+            background: var(--p); color: white; border: none; padding: 14px 28px; border-radius: 50px; 
+            cursor: pointer; font-size: 16px; font-weight: bold; box-shadow: 0 6px 20px rgba(255, 79, 167, 0.3); 
+            transition: 0.2s; 
+        }
+        #noBtn { background: #adb5bd; position: relative; }
+        #closet-area { display: none; grid-template-columns: repeat(2, 1fr); gap: 15px; width: 100%; margin-bottom: 25px; }
+        .closet-item { background: white; border: 2px dashed var(--p); border-radius: 20px; padding: 15px; text-align: center; cursor: pointer; }
+        .closet-item.done { border-style: solid; background: #ffe4f1; opacity: 0.8; transform: scale(0.95); }
+        #scan-area { display: none; flex-direction: column; align-items: center; margin-bottom: 25px; }
+        .scanner-frame { 
+            width: 130px; height: 160px; border: 4px solid var(--s); border-radius: 20px; 
+            position: relative; display: flex; justify-content: center; align-items: center; 
+            background: rgba(255, 255, 255, 0.5); overflow: hidden; 
+        }
+        .scan-line { 
+            position: absolute; width: 100%; height: 5px; background: var(--p); top: 0; left: 0; 
+            box-shadow: 0 0 15px var(--p); animation: scanAnimation 2s infinite linear; display: none; 
+        }
+        @keyframes scanAnimation { 0% { top: 0; } 50% { top: 100%; } 100% { top: 0; } }
+        .falling-heart { position: fixed; font-size: 35px; z-index: 1000; animation: fall 3s linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh); } }
+        .particle { position: fixed; pointer-events: none; animation: pFly 0.8s forwards; font-size: 20px; }
+        @keyframes pFly { 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+        #gift-card { 
+            position: fixed; top: -250px; left: 50%; transform: translateX(-50%); 
+            background: white; color: var(--p); padding: 20px; border-radius: 20px; 
+            border: 3px solid var(--p); transition: 0.6s; z-index: 2000; 
+            text-align: center; width: 280px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+        }
+        #gift-card.open { top: 40px; }
+        .final-card { 
+            display: none; background: white; padding: 25px; border-radius: 20px; 
+            border: 4px double var(--p); text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.1); 
+            width: 100%; flex-direction: column; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="gift-card">رغود مغرمة فيك ❤️</div>
+
+    <div class="container" id="main-ui">
+        <div class="text-box" id="msg">هلاو حسون</div>
+        <div class="emoji-main" id="emoji" onclick="checkGift()">✨</div>
+        <div id="closet-area">
+            <div class="closet-item" id="c1" onclick="hitCloset('c1','🦁','أنت أسدي القوي.. سندي وفخري دائماً')">
+                <span>🦁</span><p>الأسد</p>
+            </div>
+            <div class="closet-item" id="c2" onclick="hitCloset('c2','🌕','القمر يغار من نور وجهك يا بعدي')">
+                <span>🌕</span><p>القمر</p>
+            </div>
+            <div class="closet-item" id="c3" onclick="hitCloset('c3','📱','رسايلك هي اللي تجمّل يومي وتخليني مستانسة')">
+                <span>📱</span><p>الجوال</p>
+            </div>
+            <div class="closet-item" id="c4" onclick="hitCloset('c4','👑','أنت ملك قلبي والأمير اللي تمنيته')">
+                <span>👑</span><p>تاجك</p>
+            </div>
+        </div>
+        <div id="scan-area">
+            <div class="scanner-frame">
+                <div class="scan-line" id="line"></div>
+                <div style="font-size: 80px; cursor: pointer; user-select: none;" onmousedown="startScan()" onmouseup="stopScan()" ontouchstart="startScan()" ontouchend="stopScan()">👆</div>
+            </div>
+            <p style="color: var(--p); font-size: 12px; margin-top: 10px; font-weight: bold;">خلك ضاغط للفحص يا بطل</p>
+        </div>
+        <div class="btn-group" id="btns"></div>
+    </div>
+
+    <div class="container" id="final-ui" style="display:none;">
+        <div class="final-card" id="card-body">
+            <h2 style="color: var(--p); margin-bottom: 10px;">📜 وثيقة ملكية</h2>
+            <hr style="border: 0.5px solid var(--s); margin-bottom: 15px;">
+            <p style="font-size: 18px; margin-bottom: 10px;">المُستلم: <b>حسوني</b> ✨</p>
+            <p style="font-size: 14px; line-height: 1.6; margin-bottom: 15px;">بناءً على فحص نبضات القلب، تم إثبات أن حسوني هو <b>مالك قلب رغود</b> الوحيد للأبد.</p>
+            <div style="background: #fff5f8; padding: 12px; border-radius: 10px; border: 1px dashed var(--p);">
+                <span style="font-size: 18px; font-weight: bold; color: var(--p);">💘 نسبة التطابق: 100%</span>
+            </div>
+        </div>
+    </div>
+
+<script>
+    let stage = 0; let heartsCount = 0; let itemsSet = new Set(); let scanTimer; let heartInterval;
+
+    function render() {
+        const msg = document.getElementById('msg'); const emoji = document.getElementById('emoji');
+        const btns = document.getElementById('btns'); const closet = document.getElementById('closet-area');
+        const scan = document.getElementById('scan-area');
+        btns.innerHTML = ""; closet.style.display = "none"; scan.style.display = "none"; emoji.style.display = "block"; clearInterval(heartInterval);
+
+        if(stage === 0) { 
+            msg.innerText = "هلاو حسون"; 
+            emoji.innerText = "✨"; 
+            addBtn("هلا", () => { stage++; render(); }); 
+        } 
+        else if(stage === 1) { 
+            msg.innerText = "عندي لك سؤال بس جاوب بصراحة.. تحبني؟"; 
+            emoji.innerText = "🤔"; 
+            addBtn("إي أحبك! ❤️", () => { stage++; render(); }); 
+            addBtn("لا 💔", moveNo, true); 
+        }
+        else if(stage === 2) { 
+            msg.innerText = "يا بعد قلبي.. شوف هديتك 🎁"; 
+            emoji.innerText = "🎁"; 
+            addBtn("وش الهدية؟ 🤔", () => { stage++; render(); }); 
+        }
+        else if(stage === 3) { 
+            msg.innerText = "من هي أكثر وحدة تموت فيك؟ 🤔"; 
+            emoji.innerText = "🧐";
+            ["محد", "أهلك", "رغود أكيد! ❤️"].forEach((t, i) => { 
+                addBtn(t, () => { if(i===2) { stage++; render(); } else { msg.innerText="غلط! ركز شوي 🙄"; } }); 
+            });
+        }
+        else if(stage === 4) { 
+            msg.innerText = "صيد 5 قلوب متطايرة عشان نكمّل! ❤️"; 
+            emoji.innerText = "💖"; startFallingHearts(); 
+        }
+        else if(stage === 5) { 
+            msg.innerText = "أغراضي اللي تذكرني فيك.. افتحها 🗝️"; 
+            emoji.style.display = "none"; closet.style.display = "grid"; 
+        }
+        else if(stage === 6) { 
+            msg.innerText = "مرحلة البصمة: حط إصبعك هنا للفحص.. ❤️"; 
+            emoji.style.display = "none"; scan.style.display = "flex"; 
+        }
+        else if(stage === 7) { 
+            msg.innerText = "إذا تعز رغود اضغط على القلب ❤️"; 
+            emoji.innerText = "👇"; addBtn("❤️", () => { stage++; render(); }); 
+        }
+        else if(stage === 8) { 
+            msg.innerText = "قول لرغود أحبك 👈🏻👉🏻"; 
+            emoji.innerText = "🙊"; addBtn("أحبك يا رغود ❤️", () => { showFinal(); }); 
+        }
+    }
+
+    function addBtn(txt, fn, isNo = false) {
+        const b = document.createElement('button'); b.innerText = txt; b.onclick = fn;
+        if(isNo) { b.id = "noBtn"; b.onmouseover = moveNo; b.ontouchstart = (e) => { e.preventDefault(); moveNo(); }; }
+        document.getElementById('btns').appendChild(b);
+    }
+
+    function moveNo() {
+        const b = document.getElementById('noBtn'); if(!b) return;
+        b.style.position = "fixed"; b.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+        b.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+    }
+
+    function startFallingHearts() {
+        heartsCount = 0; 
+        heartInterval = setInterval(() => {
+            if(stage !== 4) return;
+            const h = document.createElement('div'); h.className = 'falling-heart'; h.innerText = "❤️"; 
+            h.style.left = Math.random() * 80 + "vw";
+            h.onclick = () => { h.remove(); heartsCount++; document.getElementById('msg').innerText = `جمعت ${heartsCount} من 5! كفوو ✨`; if(heartsCount === 5) { stage++; setTimeout(render, 300); } };
+            document.body.appendChild(h); setTimeout(() => h.remove(), 3000);
+        }, 850);
+    }
+
+    function hitCloset(id, em, txt) {
+        const item = document.getElementById(id); if(item.classList.contains('done')) return;
+        item.classList.add('done'); itemsSet.add(id); document.getElementById('msg').innerText = txt;
+        if(itemsSet.size === 4) { const b = document.createElement('button'); b.innerText = "خلصت الأغراض ❤️"; b.onclick = () => { stage++; render(); }; document.getElementById('btns').appendChild(b); }
+    }
+
+    function startScan() {
+        if(stage !== 6) return; 
+        document.getElementById('line').style.display = "block"; 
+        document.getElementById('msg').innerText = "جاري فحص النبض... ⏳";
+        scanTimer = setTimeout(() => { 
+            document.getElementById('line').style.display = "none"; 
+            // التعديل هنا: فايزة بدلاً من رغود في مرحلة البصمة
+            document.getElementById('msg').innerText = "تم التطابق 100%! فايزة هي نبض قلب حسوني 🥹💔"; 
+            addBtn("استمرار ❤️", () => { stage++; render(); }); explode(innerWidth/2, innerHeight/2); 
+        }, 3000);
+    }
+
+    function stopScan() { clearTimeout(scanTimer); document.getElementById('line').style.display = "none"; }
+
+    function showFinal() {
+        document.getElementById('main-ui').style.display = "none";
+        document.getElementById('final-ui').style.display = "flex";
+        document.getElementById('card-body').style.display = "flex";
+        setInterval(() => explode(Math.random()*innerWidth, Math.random()*innerHeight), 500);
+    }
+
+    function checkGift() { if(stage === 2) { const card = document.getElementById('gift-card'); card.classList.add('open'); setTimeout(() => card.classList.remove('open'), 2500); } }
+
+    function explode(x, y) {
+        for(let i=0; i<10; i++) {
+            const p = document.createElement('div'); p.className = 'particle'; p.innerText = "❤️"; 
+            p.style.left = x + 'px'; p.style.top = y + 'px';
+            p.style.setProperty('--dx', (Math.random()-0.5)*300 + 'px'); p.style.setProperty('--dy', (Math.random()-0.5)*300 + 'px');
+            document.body.appendChild(p); setTimeout(() => p.remove(), 800);
+        }
+    }
+    render();
+</script>
+</body>
+</html>
